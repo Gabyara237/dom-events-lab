@@ -5,6 +5,7 @@ const calculator = document.querySelector('#calculator');
 let number1 = null;
 let number2 = null; 
 let operator = null;
+
 /*------------------------ Cached Element References ------------------------*/
 
 /*----------------------------- Event Listeners -----------------------------*/
@@ -23,7 +24,11 @@ calculator.addEventListener('click', (event) =>{
     }
     // The clicked operator is stored in the `operator` variable.
     if(event.target.innerText === '+' ){
-        operator = "+";
+        operator = '+';
+        console.log(operator);
+    }
+    if(event.target.innerText === '*' ){
+        operator = '*';
         console.log(operator);
     }
 
@@ -32,6 +37,11 @@ calculator.addEventListener('click', (event) =>{
         if (operator === "+"){
             addsNumbers(number1,number2);
         }
+        if (operator === "*"){
+            multiplyNumbers(number1,number2);
+        }
+        number1 = null;
+        number2 = null; 
     }
 })
 
@@ -39,4 +49,8 @@ calculator.addEventListener('click', (event) =>{
 
 const addsNumbers = (num1,num2) => {
     console.log(parseInt(num1)+ parseInt(num2));
+}
+
+const multiplyNumbers = (num1,num2) => {
+    console.log(parseInt(num1) * parseInt(num2))
 }
