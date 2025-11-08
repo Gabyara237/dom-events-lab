@@ -47,18 +47,25 @@ calculator.addEventListener('click', (event) =>{
 
     // Verify that both numbers and an operator are available before calling the functions that perform the operations
     if(event.target.innerText === '=' && number1 !== null && number2 != null && operator !== null){
+       let numberA = parseInt(number1)
+       let numberB = parseInt(number2)
+       
         if (operator === "+"){
-            addsNumbers(number1,number2);
+            addsNumbers(numberA,numberB);
         }
+
         if (operator === "*"){
-            multiplyNumbers(number1,number2);
+            multiplyNumbers(numberA,numberB);
         }
+
         if (operator === "-"){
-            subtractNumbers(number1,number2);
+            subtractNumbers(numberA,numberB);
         }
+
         if (operator === "/"){
-            divideNumbers(number1,number2);
+            divideNumbers(numberA,numberB);
         }
+        
         number1 = null;
         number2 = null; 
     }
@@ -68,21 +75,21 @@ calculator.addEventListener('click', (event) =>{
 /*-------------------------------- Functions --------------------------------*/
 
 const addsNumbers = (num1,num2) => {
-    console.log(parseInt(num1) + parseInt(num2));
+    console.log((num1) + (num2));
 }
 
 const multiplyNumbers = (num1,num2) => {
-    console.log(parseInt(num1) * parseInt(num2));
+    console.log((num1) * (num2));
 }
 
 const subtractNumbers = (num1,num2) => {
-    console.log(parseInt(num1) - parseInt(num2));
+    console.log((num1) - (num2));
 }
 
 const divideNumbers = (num1,num2) => {
-    if(num2 == 0){
+    if(num2 === 0){
         console.log("Undefined");
     }else{
-        console.log(parseInt(num1) / parseInt(num2));
+        console.log((num1) / (num2));
     }
 }
