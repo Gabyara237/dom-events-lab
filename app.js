@@ -37,6 +37,11 @@ calculator.addEventListener('click', (event) =>{
             operator = '-';
             console.log(operator);
         }
+
+        if(event.target.innerText === '/'){
+            operator = '/';
+            console.log(operator);
+        }
     }
     
 
@@ -50,6 +55,9 @@ calculator.addEventListener('click', (event) =>{
         }
         if (operator === "-"){
             subtractNumbers(number1,number2);
+        }
+        if (operator === "/"){
+            divideNumbers(number1,number2);
         }
         number1 = null;
         number2 = null; 
@@ -69,4 +77,12 @@ const multiplyNumbers = (num1,num2) => {
 
 const subtractNumbers = (num1,num2) => {
     console.log(parseInt(num1) - parseInt(num2));
+}
+
+const divideNumbers = (num1,num2) => {
+    if(num2 == 0){
+        console.log("Undefined");
+    }else{
+        console.log(parseInt(num1) / parseInt(num2));
+    }
 }
