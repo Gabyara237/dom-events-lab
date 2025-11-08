@@ -23,14 +23,22 @@ calculator.addEventListener('click', (event) =>{
         }
     }
     // The clicked operator is stored in the `operator` variable.
-    if(event.target.innerText === '+' ){
+    if(event.target.classList.contains('operator')){
+
+        if(event.target.innerText === '+' ){
         operator = '+';
         console.log(operator);
+        }
+        if(event.target.innerText === '*' ){
+            operator = '*';
+            console.log(operator);
+        }
+        if(event.target.innerText === '-'){
+            operator = '-';
+            console.log(operator);
+        }
     }
-    if(event.target.innerText === '*' ){
-        operator = '*';
-        console.log(operator);
-    }
+    
 
     // Verify that both numbers and an operator are available before calling the functions that perform the operations
     if(event.target.innerText === '=' && number1 !== null && number2 != null && operator !== null){
@@ -40,17 +48,25 @@ calculator.addEventListener('click', (event) =>{
         if (operator === "*"){
             multiplyNumbers(number1,number2);
         }
+        if (operator === "-"){
+            subtractNumbers(number1,number2);
+        }
         number1 = null;
         number2 = null; 
     }
+
 })
 
 /*-------------------------------- Functions --------------------------------*/
 
 const addsNumbers = (num1,num2) => {
-    console.log(parseInt(num1)+ parseInt(num2));
+    console.log(parseInt(num1) + parseInt(num2));
 }
 
 const multiplyNumbers = (num1,num2) => {
-    console.log(parseInt(num1) * parseInt(num2))
+    console.log(parseInt(num1) * parseInt(num2));
+}
+
+const subtractNumbers = (num1,num2) => {
+    console.log(parseInt(num1) - parseInt(num2));
 }
