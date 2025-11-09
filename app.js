@@ -17,11 +17,18 @@ calculator.addEventListener('click', (event) =>{
         if(number1 === null){
             number1 = event.target.innerText;
             console.log(`number1: ${number1}`);
-        }else{
+        }else if( number1 !== null && operator === null){
+            number1+= event.target.innerText;
+            console.log(`number1: ${number1}`);
+        }else if (operator !== null && number2 === null){
             number2 = event.target.innerText;
+            console.log(`number2: ${number2}`);
+        }else{
+            number2 += event.target.innerText;
             console.log(`number2: ${number2}`);
         }
     }
+
     // The clicked operator is stored in the `operator` variable.
     if(event.target.classList.contains('operator')){
 
@@ -43,7 +50,6 @@ calculator.addEventListener('click', (event) =>{
             console.log(operator);
         }
     }
-    
 
     // Verify that both numbers and an operator are available before calling the functions that perform the operations
     if(event.target.innerText === '=' && number1 !== null && number2 != null && operator !== null){
@@ -65,9 +71,10 @@ calculator.addEventListener('click', (event) =>{
         if (operator === "/"){
             divideNumbers(numberA,numberB);
         }
-        
+
         number1 = null;
         number2 = null; 
+        operator = null;
     }
 
 })
