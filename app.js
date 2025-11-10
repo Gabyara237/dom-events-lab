@@ -1,6 +1,7 @@
 /*-------------------------------- Constants --------------------------------*/
 const buttons = document.querySelectorAll('.button');
 const calculator = document.querySelector('#calculator');
+const displayArea = document.querySelector('.display');
 /*-------------------------------- Variables --------------------------------*/
 let number1 = null;
 let operator = null;
@@ -13,14 +14,24 @@ let operators = ["+", "-", "*","/"]
 
 
 calculator.addEventListener('click', (event) =>{
-    // Store the values ​​of the clicked numbers in number1 .
+    
+    // Store the values ​​of the clicked numbers in number1.
     if(event.target.classList.contains('number') ){
-        if(number1 === null){
+        // When the result of an operation has been displayed and then a number is selected instead of an operator, 
+        // the display is cleared to show only the value of the last selected button. 
+        // And the operation array is cleared.
+        if (operations.length == 1){
+            displayArea.textContent = ""; 
+            operations = [];
+        }
+        if(number1 === null ){
             number1 = event.target.innerText;
-            console.log(`number1: ${number1}`);
+            displayArea.textContent += event.target.innerText; // Displays the value of the selected numbers or operators.
+            // console.log(`number1: ${number1}`);
         }else if( number1 !== null && operator === null){ 
             number1+= event.target.innerText; // Build numbers of more than one digit
-            console.log(`number1: ${number1}`);
+            displayArea.textContent += event.target.innerText; // Displays the value of the selected numbers or operators on the screen.
+            // console.log(`number1: ${number1}`);
         }
     }
 
@@ -29,32 +40,39 @@ calculator.addEventListener('click', (event) =>{
     if(event.target.classList.contains('operator')){
 
         if(event.target.innerText === "C"){
-            operations=[];
-            console.log(operations);
+            operations = [];
+            number1 = null;
+            operator = null;
+            displayArea.textContent = ""; 
+            // console.log(operations);
         }else{
 
             if(event.target.innerText === '+' ){
                 operator = '+';
-                console.log(operator);
+                // console.log(operator);
             }
             if(event.target.innerText === '*' ){
                 operator = '*';
-                console.log(operator);
+                // console.log(operator);
             }
             if(event.target.innerText === '-'){
                 operator = '-';
-                console.log(operator);
+                // console.log(operator);
             }
 
             if(event.target.innerText === '/'){
                 operator = '/';
-                console.log(operator);
+                // console.log(operator);
             }
             if(number1 !== null){
                 operations.push(number1); 
             }
-            operations.push(operator);
-            console.log(operations);
+            
+            if (!operators.includes(operations[operations.length - 1])){
+                displayArea.textContent += operator;
+                operations.push(operator);
+            }
+            // console.log(operations);
             number1 = null;
             operator = null;
         }
@@ -96,9 +114,11 @@ calculator.addEventListener('click', (event) =>{
                 // The first 3 elements of the array are
                 // removed and replaced by the result of the operation.
                 operations.splice(0,3,result.toString());
-                console.log(operations);
+                displayArea.textContent = operations[0]; // Displays the final result of the operations
+                // console.log(operations);
             }
-            
+            number1 = null;
+            operator = null;
         }
 
     }
